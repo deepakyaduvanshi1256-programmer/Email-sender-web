@@ -1,31 +1,41 @@
-# Node.js Email Sender with Attachment
+# Email Sender
 
-This project is a simple email sending application built using Node.js, Express.js, and Nodemailer.  
-It allows users to send emails with subject, message, and file attachments using a web form.
+A simple email sending web application built with Node.js, Express.js, EJS and Nodemailer.
 
-##  Technologies Used
+## Features
+
+- Send emails using Gmail SMTP
+- Send emails to any recipient
+- Add subject and message
+- Send PDF attachment
+- Environment variables for email credentials
+- Express.js backend
+- EJS template engine
+
+## Technologies Used
 
 - Node.js
 - Express.js
 - Nodemailer
-- EJS Template Engine
-- HTML / CSS
+- EJS
+- dotenv
+- HTML
 
-##  Features
+## Project Structure
 
-- Send email using Gmail SMTP
-- Dynamic email form using EJS
-- Send subject and message from form
-- Send file attachment
-- Handle success and error responses
-Install dependencies
-
-npm install
-
-Run the project
-
-node app.js
-
-Server will start at:
-
-http://localhost:3000
+```text
+EMAIL SENDER/
+│
+├── files/
+│   └── resume (1).pdf
+│
+├── public/
+│
+├── views/
+│   └── mailpage.ejs
+│
+├── .env
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── server.js
