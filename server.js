@@ -33,21 +33,23 @@ app.post('/send-email', async (req, res) => {
         });
     }
     try {
-        
-        const info = await transporter.sendMail({
-            from: '"Deepak Yadav" <deepakyaduvanshi1256@gmail.com>',
-            to: to,
-            subject: subject,
-            text: text,
+       const resumePath = path.join(__dirname, 'files', 'resume (1).pdf');
 
-            // Email attachment
-            attachments: [
-                {
-                    filename: 'resume (1).pdf',
-                    path: path.join(__dirname, 'files', 'resume (1).pdf')
-                }
-            ]
-        });
+const info = await transporter.sendMail({
+    from: '"Deepak Yadav" <deepakyaduvanshi1256@gmail.com>',
+    to: to,
+    subject: subject,
+    text: text,
+
+    // PDF attachment
+    attachments: [
+        {
+            filename: 'resume (1).pdf',
+            path: resumePath
+        }
+    ]
+});
+
 
         res.status(200).json({
             message: 'Email sent successfully',
