@@ -10,6 +10,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
+// Configure EJS as template engine
 app.set('view engine', 'ejs');
 
 // Nodemailer SMTP configuration
