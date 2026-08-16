@@ -27,7 +27,11 @@ const transporter = nodemailer.createTransport({
 
 app.post('/send-email', async (req, res) => {
     const { to, subject, text } = req.body;
-
+           if (!to || !subject || !text) {
+        return res.status(400).json({
+            message: 'To, subject and message are required'
+        });
+    }
     try {
         
         const info = await transporter.sendMail({
