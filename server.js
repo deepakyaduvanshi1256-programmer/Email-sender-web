@@ -57,7 +57,6 @@ app.post('/send-email', async (req, res) => {
 app.get('/', (req, res) => {
     res.render('mailpage');
 });
-
 app.listen(3000, () => {
-    console.log('server is running on port', `http://localhost:${3000}`);
+    console.log('Email Sender server running at http://localhost:3000');
 });
