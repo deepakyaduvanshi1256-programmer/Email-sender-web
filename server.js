@@ -4,6 +4,7 @@ const app = express();
 const nodemailer = require('nodemailer');
 const path = require('path');
 
+// Middleware for handling form and JSON data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
