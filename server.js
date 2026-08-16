@@ -13,16 +13,17 @@ app.use(express.json());
 // Configure EJS as template engine
 app.set('view engine', 'ejs');
 
-// Nodemailer SMTP configuration
+// Configure Gmail SMTP for sending emails
 const transporter = nodemailer.createTransport({
     host: 'smtp.gmail.com',
     port: 587,
     secure: false,
     auth: {
         user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS  // 🔐 Gmail App Password yahan update karna hai
+        pass: process.env.EMAIL_PASS
     }
 });
+
 
 app.post('/send-email', async (req, res) => {
     const { to, subject, text } = req.body;
